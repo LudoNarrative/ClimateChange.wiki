@@ -1,6 +1,8 @@
 ## Overview
 This page defines the ASP commands that are produced by the game generator.
 
+## TODO: add default variable values (e.g., "low" = 1).
+
 ## Commands
 Declare an entity variable that is named "e1".
 ```
@@ -12,7 +14,7 @@ Declare a resource variable that is named "r1".
 resource(r1)
 ```
 
-Set a variable (e.g. "r1") to a certain value (e.g. "low").
+Set a variable named "r1" to a value of "low".
 ```
 set(r1, low)
 ```
@@ -22,7 +24,7 @@ Set the image for an entity "e1" to be "star".
 set_sprite(e1, star)
 ```
 
-Declare that an entity is draggable.
+Declare that an entity "e1" is draggable.
 ```
 controlLogic(draggable(e1))
 ```
