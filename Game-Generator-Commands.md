@@ -29,6 +29,36 @@ Declare that an entity "e1" is draggable.
 controlLogic(draggable(e1))
 ```
 
+game.input.activePointer.isDown
+```
+control_event(button(mouse_button,held))
+```
+
+game.input.onDown.add(doSomething, this);
+```
+control_event(button(mouse_button,pressed))
+```
+
+
+Moves ENTITY forward (in it's local frame - based off of rotation) 
+LOCAL (forward, backward, left, right)
+GLOBAL (north, south, east, west)
+```
+moves(ENTITY, forward)
+```
+
+game.time.events.loop(Phaser.Timer.SECOND * DURATION, CALLBACK, this); //if loop
+game.time.events.add(Phaser.Timer.SECOND * DURATION, CALLBACK, this);  //if single
+CALLBACK is a combination of the other preconditions and results wherever, the timer is referenced via
+timerElapsed(TIMER_ID)
+...
+
+if (PRECONDITIONS){
+   RESULTS
+}
+```
+timerLogic(TIMER_ID,DURATION,loop|single)
+```
 ## TODO: Adam, please add more commands here! 👍 
 
 ## Sample ASP Game
