@@ -29,6 +29,8 @@ Declare that an entity "e1" is draggable.
 controlLogic(draggable(e1))
 ```
 
+## TODO: Adam, please add more commands here! 👍 
+
 game.input.activePointer.isDown
 ```
 control_event(button(mouse_button,held))
@@ -59,7 +61,31 @@ if (PRECONDITIONS){
 ```
 timerLogic(TIMER_ID,DURATION,loop|single)
 ```
-## TODO: Adam, please add more commands here! 👍 
+
+Produces a Phaser.Point that represents the collision normal between the two entities
+Phaser.Point.normalize(new Phaser.Point(E1.x-E2.x,E1.y-E2.y))
+```
+collision_normal(ENTITY1,ENTITY2)
+```
+
+
+tempDot = E1.velocity.x*VECTOR.x + E1.velocity.y*VECTOR.y
+E1.velocity.x  -= 2 * tempDot * normal.x;
+E1.velocity.y  -= 2 * tempDot * normal.y;
+```
+reflect_velocity(ENTITY1,VECTOR)
+```
+
+Requires an overlaps precondition.  Instead of Phaser.Physics.Arcade.overlaps being called Phaser.Physics.Arcade.collide is called.
+```
+apply_restitution(ENTITY1,ENTITY2))
+```
+
+ENTITY.immovable = True
+```
+static(ENTITY)
+```
+
 
 ## Sample ASP Game
 ```prolog
