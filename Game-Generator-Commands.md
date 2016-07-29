@@ -1,7 +1,6 @@
 ## Overview
 This page defines the ASP commands that are produced by the game generator, and how the asp-phaser-generator compiler interprets them.
 
-**TODO: add default variable values (e.g., "low" = 1, "center" = certain x and y coordinates, near/far, etc.).**
 ## Default Values
 The generator uses abstract names for certain variables.  The values of these variables are set in the initial Phaser file, and will be fine-tuned as we continue work.  
 
