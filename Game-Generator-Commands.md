@@ -1,22 +1,57 @@
 ## Overview
-This page defines the ASP commands that are produced by the game generator.
+This page defines the ASP commands that are produced by the game generator, and how the asp-phaser-generator compiler interprets them.
 
-## TODO: add default variable values (e.g., "low" = 1).
+**TODO: add default variable values (e.g., "low" = 1, "center" = certain x and y coordinates, near/far, etc.).**
+## Default Values
+The generator uses abstract names for certain variables.  The values of these variables are set in the initial Phaser file, and will be fine-tuned as we continue work.  
+
+### Numbers
+* low: 1
+* medium/mid: 6
+* high: 11
+
+### Locations
+* near: game.width*0.1. (This value is recorded during Phaser brain conversion, and is not in the initial Phaser file).
+* center: (160,220)
+* lower_left: (100,300) 
+* upper_right: (300,100)
+
+### Sprites
+The initial file currently stores image names for "circle", "triangle", "square", "pentagon", and "star".  The image names are exactly the same as these except with the file extension ".png".
 
 ## Commands
-Declare an entity variable that is named "e1".
-```
-entity(e1)
-```
-
+### Resources
 Declare a resource variable that is named "r1".
 ```
 resource(r1)
 ```
 
-Set a variable named "r1" to a value of "low".
+Set a variable named "r1" to a value of "low", where "low" is another variable.
 ```
 set(r1, low)
+```
+
+Increase/decrease a variable named "r1" by a value of 10, i.e., r1 += 10 and r1-= 10, respectively.
+```
+increase(r1,10)
+decrease(r1,10)
+```
+
+Increase/decrease a variable named "r1" by a value of 10 over time, i.e., r1 += 10 \* this.game.time.elapsed/10000.0 and r1-= 10 \* this.game.time.elapsed/10000.0, respectively.  These commands will happen in update().
+```
+increase_over_time(r1,10)
+decrease_over_time(r1,10)
+```
+
+### Entities
+Declare an entity variable that is named "e1".
+```
+entity(e1)
+```
+
+Destroy the entity "e1".
+```
+delete(e1)
 ```
 
 Set the image for an entity "e1" to be "star".
@@ -24,30 +59,93 @@ Set the image for an entity "e1" to be "star".
 set_sprite(e1, star)
 ```
 
+Add the entity "e1" to the location "center".
+```
+add(e1,center)
+```
+
+Move the entity "e1" towards or away from the cursor.  You can also replace "cursor" with the name of any other entity.
+```
+move_towards(e1,cursor)
+move_away(e1,cursor)
+```
+
+Move the entity "e1" based on compass directions.  In this case, "north" is used, but the compiler will understand any cardinal (north, south, east, west) or intercardinal (northeast, northwest, southeast, southwest) directions.  
+```
+moves(e1,north)
+```
+
+Move the entity "e1" based on rotation.  An entity of rotation 0 will move east, west, north, and south for direction commands of forward, backward, left, and right, respectively.   
+```
+moves(e1,forward)
+```
+
+Applies gravity to the entity "e1".
+```
+apply_force(e1,south,mid)
+```
+
 Declare that an entity "e1" is draggable.
 ```
 controlLogic(draggable(e1))
 ```
 
-## TODO: Adam, please add more commands here! 👍 
+### Preconditions and Results (Outcomes)
+Preconditions and results use an outcome keyword, which is generally the letter "o" followed by a number.  This keyword serves to match preconditions with their results.  In this example, if the entities "e1" and "e2" are overlapping, AND if the resource "r1" is less than or equal to zero, then e1 and e2 will be destroyed.
+```
+precondition(overlaps(e1,e2,true),o6).
+precondition(le(r1,0),o6).
+result(o6,delete(e1)).
+result(o6,delete(e2)).
+``` 
 
-game.input.activePointer.isDown
+The precondition "tick" specifies that the following preconditions and results should be used in the update() function.  In this example, the entity "e1" moves forward every update.  When "tick" is the precondition, the outcome keyword is also "tick".
+```
+precondition(tick,tick).
+result(tick,moves(e1,forward)).
+```
+
+Used inside a precondition.  Checks if a variable is within a certain threshold.  In this example, the check is "if the resource 'r1' is greater than or equal to 0".  Besides "ge", one may use "eq", "gt", "lt", or "le" for "loose equality", "greater than", "less than", and "less than or equal to" checks, respectfully.
+```
+ge(r1,0)
+```
+
+Used inside a precondition.  Checks if an entity "e1" is near another entity "e2".
+```
+near(e1, e2)
+```
+
+Used inside a precondition (e.g. "precondition(control_event(click(e1)),o2)").  Checks if the player is currently clicking entity "e1".
+```
+control_event(click(e1))
+```
+
+Used inside a precondition, where the check is if game.input.activePointer.isDown.
 ```
 control_event(button(mouse_button,held))
 ```
 
-game.input.onDown.add(doSomething, this);
+Used inside a precondition, where the check is game.input.onDown.add(doSomething, this);.  doSomething() will be a callback for when the mouse button is pressed.
 ```
 control_event(button(mouse_button,pressed))
 ```
 
+Used inside a precondition.  Checks whether entities "e1" and "e2" are overlapping.
+```
+overlaps(e1,e2,true)
+```
 
-Moves ENTITY forward (in it's local frame - based off of rotation) 
-LOCAL (forward, backward, left, right)
-GLOBAL (north, south, east, west)
+Used inside a result.  Changes the game mode to "game_loss".  One may also change the game mode to "game_win".
 ```
-moves(ENTITY, forward)
+mode_change(game_loss)
 ```
+
+Declares a game goal to prevent the outcome "o3".  In addition to "prevent", one may also request to "achieve" or "maintain" an outcome.
+```
+goal(prevent(o3))
+```
+
+## TODO: Adam, please add more commands here! 👍 
 
 game.time.events.loop(Phaser.Timer.SECOND * DURATION, CALLBACK, this); //if loop
 game.time.events.add(Phaser.Timer.SECOND * DURATION, CALLBACK, this);  //if single
