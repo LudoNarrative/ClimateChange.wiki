@@ -146,6 +146,11 @@ goal(prevent(o3))
 
 ## TODO: Adam, please add more commands here! 👍 
 
+entity.tint = COLOR;
+```
+set_color(ENTITY,COLOR)
+```
+
 game.time.events.loop(Phaser.Timer.SECOND * DURATION, CALLBACK, this); //if loop
 game.time.events.add(Phaser.Timer.SECOND * DURATION, CALLBACK, this);  //if single
 CALLBACK is a combination of the other preconditions and results wherever, the timer is referenced via
