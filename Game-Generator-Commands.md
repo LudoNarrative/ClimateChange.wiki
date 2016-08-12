@@ -18,6 +18,9 @@ The generator uses abstract names for certain variables.  The values of these va
 ### Sprites
 The initial file currently stores image names for "circle", "triangle", "square", "pentagon", and "star".  The image names are exactly the same as these except with the file extension ".png".
 
+### Colors
+The initial file currently stores standard web hex code values for the names "red", "orange", "yellow", "green", "blue", "purple", "pink", "brown", "white", "grey"/"gray", "black", "magenta", and "cyan".
+
 ## Commands
 ### Resources
 Declare a resource variable that is named "r1".
@@ -56,6 +59,11 @@ delete(e1)
 Set the image for an entity "e1" to be "star".
 ```
 set_sprite(e1, star)
+```
+
+Change the color of an entity "e1" to green.
+```
+set_color(e1,green)
 ```
 
 Add the entity "e1" to the location "center".
@@ -161,11 +169,6 @@ timerLogic(t1,3,single)
 ```
 
 ## TODO: Adam, please add more commands here! 👍 
-
-entity.tint = COLOR;
-```
-set_color(ENTITY,COLOR)
-```
 
 Produces a Phaser.Point that represents the collision normal between the two entities
 Phaser.Point.normalize(new Phaser.Point(E1.x-E2.x,E1.y-E2.y))
