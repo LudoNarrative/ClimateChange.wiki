@@ -47,6 +47,8 @@ decrease_over_time(r1,10)
 
 ### Entities
 Declare an entity variable that is named "e1".
+
+
 ```
 entity(e1)
 ```
@@ -169,6 +171,37 @@ timerLogic(t1,3,single)
 ```
 
 ## TODO: Adam, please add more commands here! 👍 
+
+
+Entity.angle +|-= Amount;
+```
+rotates(Entity, ccw|cw, Amount)
+```
+
+Entity.angle = Math.random() * (360-0) + 0;
+```
+rotate_to(Entity,random_int(0,360))
+```
+
+Entity.target = Phaser.Point(Math.random()*window.innerWidth, Math.random()*window.innerHeight));
+```
+set(target(Entity),random_point)
+```
+
+For each entity of type Entity do the following -
+block: (what we do now)
+
+wrap:
+update(){...
+game.world.wrap(Entity, 0, true,horizontal=horizontal,vertical=vertical);
+
+delete:
+delete the entity if it falls off the given edge of the screen - this would be in update()
+
+```
+edge_condition(Entity,wrap|delete|block,horizontal|vertical).
+```
+
 
 Produces a Phaser.Point that represents the collision normal between the two entities
 Phaser.Point.normalize(new Phaser.Point(E1.x-E2.x,E1.y-E2.y))
