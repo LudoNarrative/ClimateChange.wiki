@@ -89,6 +89,11 @@ Declare that an entity "e1" is draggable.
 controlLogic(draggable(e1))
 ```
 
+Declare that an entity "e1" is immovable.  
+```
+static(e1)
+```
+
 ### Preconditions and Results (Outcomes)
 Preconditions and results use an outcome keyword, which is generally the letter "o" followed by a number.  This keyword serves to match preconditions with their results.  In this example, if the entities "e1" and "e2" are overlapping, AND if the resource "r1" is less than or equal to zero, then e1 and e2 will be destroyed.
 ```
@@ -134,6 +139,11 @@ Used inside a precondition.  Checks whether entities "e1" and "e2" are overlappi
 overlaps(e1,e2,true)
 ```
 
+Used inside a precondition.  Indicates that we should call a function with the results after a time delay.  The timer "t1" has an associated timerLogic that specifies the delay duration duration and how the listener should be called.  
+```
+timerElapsed(t1)
+```
+
 Used inside a result.  Changes the game mode to "game_loss".  One may also change the game mode to "game_win".
 ```
 mode_change(game_loss)
@@ -144,6 +154,12 @@ Declares a game goal to prevent the outcome "o3".  In addition to "prevent", one
 goal(prevent(o3))
 ```
 
+## Miscellaneous
+Indicates that the timer "t1" should have a duration of 3 seconds and only be called once ("single").  In this command, "single" may be replaced with "loop" to call the function repeatedly every three seconds.
+```
+timerLogic(t1,3,single)
+```
+
 ## TODO: Adam, please add more commands here! 👍 
 
 entity.tint = COLOR;
@@ -151,25 +167,11 @@ entity.tint = COLOR;
 set_color(ENTITY,COLOR)
 ```
 
-game.time.events.loop(Phaser.Timer.SECOND * DURATION, CALLBACK, this); //if loop
-game.time.events.add(Phaser.Timer.SECOND * DURATION, CALLBACK, this);  //if single
-CALLBACK is a combination of the other preconditions and results wherever, the timer is referenced via
-timerElapsed(TIMER_ID)
-...
-
-if (PRECONDITIONS){
-   RESULTS
-}
-```
-timerLogic(TIMER_ID,DURATION,loop|single)
-```
-
 Produces a Phaser.Point that represents the collision normal between the two entities
 Phaser.Point.normalize(new Phaser.Point(E1.x-E2.x,E1.y-E2.y))
 ```
 collision_normal(ENTITY1,ENTITY2)
 ```
-
 
 tempDot = E1.velocity.x*VECTOR.x + E1.velocity.y*VECTOR.y
 E1.velocity.x  -= 2 * tempDot * normal.x;
@@ -182,12 +184,6 @@ Requires an overlaps precondition.  Instead of Phaser.Physics.Arcade.overlaps be
 ```
 apply_restitution(ENTITY1,ENTITY2))
 ```
-
-ENTITY.immovable = True
-```
-static(ENTITY)
-```
-
 
 ## Sample ASP Game
 ```prolog
