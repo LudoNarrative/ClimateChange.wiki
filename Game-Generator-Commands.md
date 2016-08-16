@@ -89,9 +89,14 @@ Move the entity "e1" based on rotation.  An entity of rotation 0 will move east,
 moves(e1,forward)
 ```
 
-Applies gravity to the entity "e1".
+Apply gravity to the entity "e1".
 ```
 apply_force(e1,south,mid)
+```
+
+Rotate an entity "e1" in the clockwise ("cw") direction by an amount of 10.  You can also rotate an entity in the counterclockwise ("ccw") direction.
+```
+rotates(e1,cw,10)
 ```
 
 Declare that an entity "e1" is draggable.
@@ -171,13 +176,6 @@ timerLogic(t1,3,single)
 ```
 
 ## TODO: Adam, please add more commands here! 👍 
-
-
-Entity.angle +|-= Amount;
-```
-rotates(Entity, ccw|cw, Amount)
-```
-
 Entity.angle = Math.random() * (360-0) + 0;
 ```
 rotate_to(Entity,random_int(0,360))
