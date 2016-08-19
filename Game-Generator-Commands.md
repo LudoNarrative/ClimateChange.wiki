@@ -181,7 +181,7 @@ Entity.angle = Math.random() * (360-0) + 0;
 rotate_to(Entity,random_int(0,360))
 ```
 
-Entity.target = Phaser.Point(Math.random()*window.innerWidth, Math.random()*window.innerHeight));
+Entity.target = Phaser.Point(Math.random() * window.innerWidth, Math.random() * window.innerHeight));
 ```
 set(target(Entity),random_point)
 ```
