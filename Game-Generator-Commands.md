@@ -46,7 +46,7 @@ decrease_over_time(r1,10)
 ```
 
 ### Entities
-Declare an entity variable that is named "e1".
+Declare an entity variable that is named "e1".  Entities are always treated like they are Phaser groups.
 
 
 ```
@@ -97,6 +97,11 @@ apply_force(e1,south,mid)
 Rotate an entity "e1" in the clockwise ("cw") direction by an amount of 10.  You can also rotate an entity in the counterclockwise ("ccw") direction.
 ```
 rotates(e1,cw,10)
+```
+
+Rotate an entity "e1" such that e1.angle = Math.random() * (360-0) + 0.
+```
+rotate_to(e1,random_int(0,360))
 ```
 
 Declare that an entity "e1" is draggable.
@@ -176,11 +181,6 @@ timerLogic(t1,3,single)
 ```
 
 ## TODO: Adam, please add more commands here! 👍 
-Entity.angle = Math.random() * (360-0) + 0;
-```
-rotate_to(Entity,random_int(0,360))
-```
-
 Entity.target = Phaser.Point(Math.random() * window.innerWidth, Math.random() * window.innerHeight));
 ```
 set(target(Entity),random_point)
