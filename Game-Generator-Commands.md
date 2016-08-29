@@ -181,6 +181,12 @@ timerLogic(t1,3,single)
 ```
 
 ## TODO: Adam, please add more commands here! 👍 
+Setting of arbitary keywords
+```
+set(angle(E2),angle(E1))
+```
+
+
 Entity.target = Phaser.Point(Math.random() * window.innerWidth, Math.random() * window.innerHeight));
 ```
 set(target(Entity),random_point)
