@@ -187,6 +187,29 @@ set(angle(E2),angle(E1))
 ```
 
 
+update() {...
+if (game.input.keyboard.isDown(Phaser.Keyboard.UP)) {
+}
+```
+precondition(control_event(button(up_arrow, held))
+```
+
+
+create(){...
+this.upKey= game.input.keyboard.addKey(Phaser.Keyboard.UP);
+...
+}
+
+update() {
+...
+if (this.upKey.downDuration(1))
+{
+}
+```
+precondition(control_event(button(up_arrow, pressed)) ->
+```
+
+
 Entity.target = Phaser.Point(Math.random() * window.innerWidth, Math.random() * window.innerHeight));
 ```
 set(target(Entity),random_point)
