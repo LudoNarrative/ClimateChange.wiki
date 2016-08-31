@@ -199,6 +199,14 @@ if (E1.state != 1){
 precondition(neq(state(E1),1),Outcome)
 ```
 
+
+Entity Faces Something
+```
+result(O,face_towards(E,Other))
+```
+
+
+KEYBOARD STUFF
 update() {...
 if (game.input.keyboard.isDown(Phaser.Keyboard.UP)) {
 }
