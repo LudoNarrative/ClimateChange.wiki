@@ -186,6 +186,18 @@ Setting of arbitary keywords
 set(angle(E2),angle(E1))
 ```
 
+Checking of properties
+if (E1.state == 1){
+}
+```
+precondition(eq(state(E1),1),Outcome)
+```
+
+if (E1.state != 1){
+}
+```
+precondition(neq(state(E1),1),Outcome)
+```
 
 update() {...
 if (game.input.keyboard.isDown(Phaser.Keyboard.UP)) {
