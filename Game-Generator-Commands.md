@@ -181,6 +181,12 @@ timerLogic(t1,3,single)
 ```
 
 ## TODO: Adam, please add more commands here! 👍 
+
+Requires an overlaps precondition.  Instead of Phaser.Physics.Arcade.overlaps being called Phaser.Physics.Arcade.collide is called.
+```
+apply_restitution(ENTITY1,ENTITY2))
+```
+
 Setting of arbitary keywords
 ```
 set(angle(E2),angle(E1))
@@ -263,10 +269,6 @@ E1.velocity.y  -= 2 * tempDot * normal.y;
 reflect_velocity(ENTITY1,VECTOR)
 ```
 
-Requires an overlaps precondition.  Instead of Phaser.Physics.Arcade.overlaps being called Phaser.Physics.Arcade.collide is called.
-```
-apply_restitution(ENTITY1,ENTITY2))
-```
 
 ## Sample ASP Game
 ```prolog
