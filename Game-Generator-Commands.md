@@ -58,19 +58,30 @@ Destroy the entity "e1".
 delete(e1)
 ```
 
-Set the image for an entity "e1" to be "star".
+Set the image for an entity "e1" to be "star".  Used inside "initialize()".
 ```
 set_sprite(e1, star)
 ```
 
-Change the color of an entity "e1" to green.
+Change the color of an entity "e1" to green.  Used inside "initialize()".
 ```
 set_color(e1,green)
 ```
 
-Add the entity "e1" to the location "center".
+Change the angle of an entity "e2" to the value of entity e1's angle.   Used inside "initialize()", or as an outcome.
 ```
-add(e1,center)
+set(angle(e2),angle(e1))
+```
+
+Add a single entity "e1" to the approximate location "top center".  Used inside "initialize()".
+```
+add(e1,1,location(top,center))
+```
+Locations are currently a 3x3 grid on the canvas as follows: rows are "top", "middle", "bottom", while columns are "left", "center", and "right".
+
+Add two entities "e2" to the approximate location of the entity "e1".  Used inside "initialize()".
+```
+add(e2,2,e1)
 ```
 
 Move the entity "e1" towards or away from the cursor.  You can also replace "cursor" with the name of any other entity.
@@ -112,6 +123,11 @@ controlLogic(draggable(e1))
 Declare that an entity "e1" is immovable.  
 ```
 static(e1)
+```
+
+Add game.physics.arcade.collide(e1, e2, null, null, this); to the update function.
+```
+apply_restitution(e1,e2)
 ```
 
 ### Preconditions and Results (Outcomes)
@@ -182,14 +198,10 @@ timerLogic(t1,3,single)
 
 ## TODO: Adam, please add more commands here! 👍 
 
-Requires an overlaps precondition.  Instead of Phaser.Physics.Arcade.overlaps being called Phaser.Physics.Arcade.collide is called.
+(apply_restitution - singular collides - has been added.  Are other types of collide still the top priority?)
+Requires an overlaps precondition.  Instead of Phaser.Physics.Arcade.overlaps being called Phaser.Physics.Arcade.collide is called. 
 ```
 apply_restitution(ENTITY1,ENTITY2))
-```
-
-Setting of arbitary keywords
-```
-set(angle(E2),angle(E1))
 ```
 
 Checking of properties
@@ -235,7 +247,6 @@ if (this.upKey.downDuration(1))
 precondition(control_event(button(up_arrow, pressed)) ->
 ```
 
-
 Entity.target = Phaser.Point(Math.random() * window.innerWidth, Math.random() * window.innerHeight));
 ```
 set(target(Entity),random_point)
@@ -254,7 +265,6 @@ delete the entity if it falls off the given edge of the screen - this would be i
 ```
 edge_condition(Entity,wrap|delete|block,horizontal|vertical).
 ```
-
 
 Produces a Phaser.Point that represents the collision normal between the two entities
 Phaser.Point.normalize(new Phaser.Point(E1.x-E2.x,E1.y-E2.y))
