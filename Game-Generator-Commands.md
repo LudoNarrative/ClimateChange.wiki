@@ -207,6 +207,8 @@ apply_restitution(ENTITY1,ENTITY2))
 
 
 Entity Faces Something
+
+O.angle = Math.atan2(Other.y- E.y, Other.x - E.x);
 ```
 result(O,face_towards(E,Other))
 ```
