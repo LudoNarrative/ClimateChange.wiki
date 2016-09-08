@@ -198,23 +198,11 @@ timerLogic(t1,3,single)
 
 ## TODO: Adam, please add more commands here! 👍 
 
+#TIER 1#
 (apply_restitution - singular collides - has been added.  Are other types of collide still the top priority?)
 Requires an overlaps precondition.  Instead of Phaser.Physics.Arcade.overlaps being called Phaser.Physics.Arcade.collide is called. 
 ```
 apply_restitution(ENTITY1,ENTITY2))
-```
-
-Checking of properties
-if (E1.state == 1){
-}
-```
-precondition(eq(state(E1),1),Outcome)
-```
-
-if (E1.state != 1){
-}
-```
-precondition(neq(state(E1),1),Outcome)
 ```
 
 
@@ -251,6 +239,24 @@ Entity.target = Phaser.Point(Math.random() * window.innerWidth, Math.random() * 
 ```
 set(target(Entity),random_point)
 ```
+
+
+#TIER 2#
+
+
+Checking of properties
+if (E1.state == 1){
+}
+```
+precondition(eq(state(E1),1),Outcome)
+```
+
+if (E1.state != 1){
+}
+```
+precondition(neq(state(E1),1),Outcome)
+```
+
 
 For each entity of type Entity do the following -
 block: (what we do now)
